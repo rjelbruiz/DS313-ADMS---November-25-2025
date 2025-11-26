@@ -6,12 +6,10 @@ from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-create_db_and_tables()
-yield
+    create_db_and_tables()
+    yield
 
 app = FastAPI(lifespan=lifespan)
-
-
 
 # Employee endpoints
 
